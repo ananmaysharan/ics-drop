@@ -1,0 +1,116 @@
+/* ---------- Dark theme (default) ---------- */
+#ics-drop-overlay {
+  position: fixed;
+  top: 200px;
+  left: 200px;
+  right: 200px;
+  bottom: 200px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1b1b1b;
+  border: 1px solid rgba(56, 57, 59, 0.4);
+  outline: 3px dashed #38393b;
+  outline-offset: -12px;
+  border-radius: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease-out,
+    border-color 0.3s ease-out,
+    outline-color 0.3s ease-out,
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+#ics-drop-overlay.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* File is inside the drop zone — expand + color shift */
+#ics-drop-overlay.hovering {
+  top: 96px;
+  left: 96px;
+  right: 96px;
+  bottom: 96px;
+  background: #014a77;
+  border: 1px solid rgba(193, 231, 255, 0.2);
+  outline: 3px dashed #c1e7ff;
+}
+
+#ics-drop-overlay-label {
+  color: #fff;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 16px 32px;
+  border-radius: 12px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#ics-drop-overlay.hovering #ics-drop-overlay-label {
+  transform: scale(1.06);
+}
+
+/* ---------- Light theme (applied via JS based on page background) ---------- */
+#ics-drop-overlay.light {
+  background: #f9fafd;
+  border: 1px solid rgba(189, 193, 198, 0.4);
+  outline: 3px dashed #bdc1c6;
+}
+
+#ics-drop-overlay.light.hovering {
+  background: #c1e7ff;
+  border: 1px solid rgba(0, 29, 53, 0.2);
+  outline: 3px dashed #0a57d0;
+}
+
+#ics-drop-overlay.light #ics-drop-overlay-label {
+  color: #3c4043;
+}
+
+#ics-drop-overlay.light.hovering #ics-drop-overlay-label {
+  color: #0a57d0;
+}
+
+/* ---------- Toast ---------- */
+#ics-drop-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  z-index: 2147483647;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 28px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  max-width: 480px;
+  text-align: center;
+}
+
+#ics-drop-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#ics-drop-toast.success {
+  background: #34b679;
+}
+
+#ics-drop-toast.error {
+  background: #d40001;
+}

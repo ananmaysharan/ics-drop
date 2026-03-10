@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ICS Drop",
+  "version": "1.0.0",
+  "description": "Drag-and-drop .ics files onto Google Calendar to import events.",
+  "permissions": ["identity", "storage"],
+  "oauth2": {
+    "client_id": "403191514790-nfqoq9jjfoil3b3vpr936vaesm5qve6c.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/calendar.events"]
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": ["vendor/ical.min.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
